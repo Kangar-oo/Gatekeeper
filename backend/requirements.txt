@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+motor
+pydantic
+python-multipart
+opencv-python
+deepface
+pandas
+openpyxl
+python-jose[cryptography]
+passlib[bcrypt]
+tf-keras
+python-dotenv

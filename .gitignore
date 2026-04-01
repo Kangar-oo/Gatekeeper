@@ -1,0 +1,25 @@
+# Python Backend
+backend/.venv/
+backend/__pycache__/
+backend/.pytest_cache/
+*.pyc
+*.pyo
+*.pyd
+
+# Node / React Native Frontend
+mobile-app/node_modules/
+mobile-app/.expo/
+mobile-app/.expo-shared/
+mobile-app/coverage/
+
+# DeepFace Models & Temporary Files
+.deepface/
+weights/
+
+# Environment Variables
+.env
+.env.local
+
+# Operating System Files
+.DS_Store
+Thumbs.db
