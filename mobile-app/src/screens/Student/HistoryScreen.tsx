@@ -4,7 +4,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import api from '../../services/api';
 
-export default function HistoryScreen({ navigation }: any) {
+export default function HistoryScreen({ navigation, route }: any) {
+  const studentId = route?.params?.studentId || '123';
   const [history, setHistory] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -14,8 +15,7 @@ export default function HistoryScreen({ navigation }: any) {
 
   const fetchHistory = async () => {
     try {
-      // Mock student ID 123
-      const res = await api.get('/student/123/history');
+      const res = await api.get(`/student/${studentId}/history`);
       setHistory(res.data.history);
     } catch (e) {
       console.log('Error fetching history', e);
@@ -52,7 +52,7 @@ export default function HistoryScreen({ navigation }: any) {
         <View style={styles.header}>
           <View>
             <Text style={styles.title}>My Attendance</Text>
-            <Text style={styles.subtitle}>Welcome, Student</Text>
+            <Text style={styles.subtitle}>Welcome, {studentId}</Text>
           </View>
           <TouchableOpacity style={styles.logoutBtn} onPress={() => navigation.replace('LoginScreen')}>
             <Ionicons name="log-out-outline" size={18} color="#FF9800" />

@@ -28,7 +28,7 @@ export default function LoginScreen({ navigation }: any) {
       } else if (role === 'prof') {
         navigation.replace('ProfessorScanRoom');
       } else {
-        navigation.replace('StudentHistory');
+        navigation.replace('StudentHistory', { studentId: username });
       }
     } catch (error) {
       alert('Login failed. Ensure backend is running.');
