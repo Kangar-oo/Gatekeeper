@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+:root {
+  --primary: #0F2027;
+  --secondary: #203A43;
+  --accent: #2C5364;
+  --neon: #00E5FF;
+  --neon-dim: rgba(0, 229, 255, 0.2);
+  --text: #FFFFFF;
+  --text-muted: #94A3B8;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+  font-family: 'Inter', sans-serif; 
+}
+
+body {
+  background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+  background-attachment: fixed;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* Typography */
+h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: 1px; color: var(--neon); margin-bottom: 20px; }
+h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 15px; }
+p { color: var(--text-muted); line-height: 1.6; }
+
+/* Layout */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+/* Glassmorphism Components */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Buttons */
+.btn {
+  background: var(--neon);
+  color: var(--primary);
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0, 229, 255, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 229, 255, 0.5);
+}
+
+.btn:disabled {
+  background: #334155;
+  color: #64748B;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Form Uploads */
+.upload-zone {
+  display: block;
+  border: 2px dashed var(--neon);
+  border-radius: 16px;
+  padding: 40px 20px;
+  text-align: center;
+  background: var(--neon-dim);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+.upload-zone:hover {
+  background: rgba(0, 229, 255, 0.3);
+}
+.file-input { display: none; }
+
+/* Status Text */
+.status {
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-weight: 600;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+.status.success { color: #4ADE80; border-color: #4ADE80; }
+.status.error { color: #F87171; border-color: #F87171; }
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+th, td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--glass-border);
+}
+th {
+  color: var(--neon);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+td {
+  color: var(--text-muted);
+}
+tr:hover td {
+  background: var(--glass-bg);
+}
+
+/* Auth Portal */
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.auth-input {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--neon);
+  color: var(--text);
+  padding: 18px 24px;
+  border-radius: 12px;
+  font-size: 2rem;
+  letter-spacing: 12px;
+  text-align: center;
+  margin: 30px 0;
+  width: 100%;
+  max-width: 350px;
+  outline: none;
+  font-family: monospace;
+}
+.auth-input:focus {
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+}
+
+.auth-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}

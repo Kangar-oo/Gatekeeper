@@ -26,7 +26,7 @@ export default function LoginScreen({ navigation }: any) {
       if (role === 'admin') {
         navigation.replace('AdminDashboard');
       } else if (role === 'prof') {
-        navigation.replace('ProfessorScanRoom');
+        navigation.replace('ProfessorDashboard');
       } else {
         navigation.replace('StudentHistory', { studentId: username });
       }

@@ -14,6 +14,7 @@ export default function AdminDashboard({ navigation }: any) {
   // Single Student State
   const [singleStudentId, setSingleStudentId] = useState('');
   const [singleStudentName, setSingleStudentName] = useState('');
+  const [singleStudentCourses, setSingleStudentCourses] = useState('');
   const [singleStudentPhoto, setSingleStudentPhoto] = useState<any>(null);
   const [singleStatus, setSingleStatus] = useState('');
   const [singleUploading, setSingleUploading] = useState(false);
@@ -73,6 +74,7 @@ export default function AdminDashboard({ navigation }: any) {
       const formData = new FormData();
       formData.append('student_id', singleStudentId);
       formData.append('name', singleStudentName);
+      formData.append('enrolled_courses', singleStudentCourses);
       formData.append('file', {
         uri: singleStudentPhoto.uri,
         name: singleStudentPhoto.name,
@@ -86,6 +88,7 @@ export default function AdminDashboard({ navigation }: any) {
       setSingleStatus('Success! Student Registered.');
       setSingleStudentId('');
       setSingleStudentName('');
+      setSingleStudentCourses('');
       setSingleStudentPhoto(null);
     } catch (e: any) {
       setSingleStatus('Error: ' + (e.response?.data?.detail || e.message));
@@ -170,6 +173,13 @@ export default function AdminDashboard({ navigation }: any) {
             placeholderTextColor="#888"
             value={singleStudentName}
             onChangeText={setSingleStudentName}
+          />
+          <TextInput
+            style={styles.input}
+            placeholder="Enrolled Courses (e.g., CS101, PHY204)"
+            placeholderTextColor="#888"
+            value={singleStudentCourses}
+            onChangeText={setSingleStudentCourses}
           />
 
           <TouchableOpacity style={styles.outlineBtn} onPress={handlePickSinglePhoto}>
